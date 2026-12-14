@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn tập Giáo trình Chuẩn HSK 1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="mode-slide">
+  <header class="teacher-bar">
+    <div class="bar-inner">
+      <div class="brand">
+        <span class="brand-badge">HSK 1</span>
+        <h1 class="brand-title">Ôn tập Chuẩn HSK 1</h1>
+      </div>
+
+      <nav class="tab-nav" role="tablist" aria-label="Các phần ôn tập">
+        <button type="button" class="tab-btn active" data-tab="vocab" role="tab">Từ vựng</button>
+        <button type="button" class="tab-btn" data-tab="grammar" role="tab">Ngữ pháp</button>
+        <button type="button" class="tab-btn" data-tab="listening" role="tab">Luyện Nghe</button>
+        <button type="button" class="tab-btn" data-tab="reading" role="tab">Luyện Đọc</button>
+        <button type="button" class="tab-btn" data-tab="pinyin" role="tab">Viết Pinyin</button>
+      </nav>
+
+      <div class="teacher-tools">
+        <button type="button" class="tool-btn active" id="btn-toggle-pinyin" title="Bật/Tắt Pinyin toàn trang">
+          Pinyin: <strong id="pinyin-status">BẬT</strong>
+        </button>
+
+        <div class="tool-group font-controls" role="group" aria-label="Cỡ chữ Hán">
+          <button type="button" class="tool-btn" id="btn-font-dec" title="Giảm cỡ chữ Hán">A-</button>
+          <span class="font-readout" id="font-readout">20pt</span>
+          <button type="button" class="tool-btn" id="btn-font-inc" title="Tăng cỡ chữ Hán">A+</button>
+        </div>
+
+        <div class="tool-group view-toggle" role="group" aria-label="Chế độ hiển thị">
+          <button type="button" class="tool-btn active" id="btn-mode-slide" data-mode="slide" title="Hiển thị từng thẻ vừa 1 màn hình">
+            ▣ Thẻ đơn
+          </button>
+          <button type="button" class="tool-btn" id="btn-mode-list" data-mode="list" title="Xem toàn bộ danh sách">
+            ☰ Danh sách
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap" id="app-main">
+    <!-- Rendered dynamically by app.js -->
+  </main>
+
+  <audio id="hsk-audio" src="assets/audio/listening.mp3" preload="metadata"></audio>
+
+  <script src="assets/js/hanzi-writer.min.js"></script>
+  <script src="assets/data/hanzi-strokes.js"></script>
+  <script src="assets/data/content.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
