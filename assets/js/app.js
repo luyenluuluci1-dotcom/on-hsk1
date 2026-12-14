@@ -40,14 +40,40 @@
     const cls = ["hz"];
     if (opts.large) cls.push("hz-lg");
     if (opts.hideRuby) cls.push("no-ruby-yet");
+
+    const hlIndices = new Set();
+    if (Array.isArray(opts.hl) && opts.hl.length) {
+      const fullStr = tokens.map((t) => t.c).join("");
+      opts.hl.forEach((kw) => {
+        if (!kw) return;
+        let pos = 0;
+        while ((pos = fullStr.indexOf(kw, pos)) !== -1) {
+          for (let k = 0; k < kw.length; k++) hlIndices.add(pos + k);
+          pos += kw.length;
+        }
+      });
+    }
+
     const inner = tokens
-      .map((t) => {
+      .map((t, idx) => {
         const ch = escHtml(t.c);
-        if (!t.p) return ch;
-        return `<ruby>${ch}<rt>${escHtml(t.p)}</rt></ruby>`;
+        const hlCls = hlIndices.has(idx) ? ' class="is-hl"' : "";
+        if (!t.p) return hlCls ? `<span${hlCls}>${ch}</span>` : ch;
+        return `<ruby${hlCls}>${ch}<rt>${escHtml(t.p)}</rt></ruby>`;
       })
       .join("");
     return `<span class="${cls.join(" ")}">${inner}</span>`;
+  }
+
+  function renderGWord(hanzi, pinyin, meaning, isLarge) {
+    return `<span class="g-word${isLarge ? " is-lg" : ""}"><span class="g-py">${escHtml(pinyin)}</span><span class="g-hz">${escHtml(hanzi)}</span><span class="g-vi">${escHtml(meaning)}</span></span>`;
+  }
+
+  function renderRichText(str) {
+    const escaped = escHtml(str);
+    return escaped.replace(/\[\[([^|\]]+)\|([^|\]]+)\|([^\]]+)\]\]/g, function (_, c, p, m) {
+      return renderGWord(c, p, m, false);
+    });
   }
 
   function formatSec(sec) {
@@ -310,7 +336,6 @@
             <div class="panel-block-title">Câu ví dụ</div>
             <div class="example-box">
               <div>${renderRuby(v.example.tokens)}</div>
-              <div class="example-vi">↳ ${escHtml(v.example.vi)}</div>
             </div>
           </div>
         </div>
@@ -365,7 +390,6 @@
                     <div class="etymology-box"><strong>Ý nghĩa hình thành:</strong> ${escHtml(v.etymology)}</div>
                     <div class="example-box">
                       <div>${renderRuby(v.example.tokens)}</div>
-                      <div class="example-vi">↳ ${escHtml(v.example.vi)}</div>
                     </div>
                     ${renderStrokePanel(v)}
                   </div>`
@@ -391,18 +415,21 @@
       idx,
       items.length,
       `<span class="badge">Ngữ pháp trọng tâm</span><span class="badge badge-dark">${escHtml(g.lessons)}</span>`,
-      items.map((it) => it.title.replace(/^\d+\.\s*/, ""))
+      items.map((it) => it.navLabel || it.title.replace(/^\d+\.\s*/, ""))
     );
+
+    const kwHtml = (g.keywords || []).map((k) => renderGWord(k.c, k.p, k.m, true)).join("");
 
     return `
       ${nav}
       <div class="slide-stage ratio-48-52">
         <div class="stage-panel">
           <h2 class="grammar-title">${escHtml(g.title)}</h2>
-          <div class="grammar-formula">${escHtml(g.formula)}</div>
-          <p style="margin:0;color:var(--ink);font-size:11.5pt;">${escHtml(g.explanation)}</p>
+          ${kwHtml ? `<div class="grammar-keywords">${kwHtml}</div>` : ""}
+          <div class="grammar-formula">${renderRichText(g.formula)}</div>
+          <p class="grammar-explain">${renderRichText(g.explanation)}</p>
           <div class="grammar-tip" style="margin-top:auto;">
-            <strong>Ghi nhớ:</strong> ${escHtml(g.tip)}
+            <strong>Ghi nhớ:</strong> ${renderRichText(g.tip)}
           </div>
         </div>
 
@@ -414,8 +441,7 @@
                 .map(
                   (ex) => `
                 <div class="example-box">
-                  <div>${renderRuby(ex.tokens)}</div>
-                  <div class="example-vi">↳ ${escHtml(ex.vi)}</div>
+                  <div>${renderRuby(ex.tokens, { hl: ex.hl })}</div>
                 </div>`
                 )
                 .join("")}
@@ -456,26 +482,27 @@
         ${DATA.grammar
           .map((g) => {
             const isRev = state.revealedGrammar.has(g.id);
+            const kwHtml = (g.keywords || []).map((k) => renderGWord(k.c, k.p, k.m, true)).join("");
             return `
               <div class="card" style="display:flex;flex-direction:column;gap:10px;">
                 <div class="q-head">
                   <h3 class="grammar-title">${escHtml(g.title)}</h3>
                   <span class="badge">${escHtml(g.lessons)}</span>
                 </div>
-                <div class="grammar-formula">${escHtml(g.formula)}</div>
-                <p style="margin:0;">${escHtml(g.explanation)}</p>
+                ${kwHtml ? `<div class="grammar-keywords">${kwHtml}</div>` : ""}
+                <div class="grammar-formula">${renderRichText(g.formula)}</div>
+                <p class="grammar-explain">${renderRichText(g.explanation)}</p>
                 <div class="grammar-examples">
                   ${g.examples
                     .map(
                       (ex) => `
                     <div class="example-box">
-                      <div>${renderRuby(ex.tokens)}</div>
-                      <div class="example-vi">↳ ${escHtml(ex.vi)}</div>
+                      <div>${renderRuby(ex.tokens, { hl: ex.hl })}</div>
                     </div>`
                     )
                     .join("")}
                 </div>
-                <div class="grammar-tip"><strong>Ghi nhớ:</strong> ${escHtml(g.tip)}</div>
+                <div class="grammar-tip"><strong>Ghi nhớ:</strong> ${renderRichText(g.tip)}</div>
                 <div class="practice-box">
                   <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
                     <div>

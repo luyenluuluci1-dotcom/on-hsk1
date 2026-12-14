@@ -583,175 +583,245 @@
     grammar: [
       {
         id: 1,
-        title: "1. Câu chữ 是 (Khẳng định • Phủ định • Nghi vấn)",
+        title: "1. Câu định danh (Khẳng định • Phủ định • Nghi vấn)",
+        navLabel: "1. Câu chữ 是 (Khẳng định • Phủ định • Nghi vấn)",
         lessons: "Bài 3, 4",
-        formula: "A + 是 + B   |   A + 不是 + B   |   A + 是 + B + 吗？",
-        explanation: "Dùng để giới thiệu, định danh A là B. Khi phủ định đặt 不 trước 是 (biến điệu thành bú shì). Không dùng 是 để nối trực tiếp Chủ ngữ với Tính từ (đúng: 我很好; sai: 我是很好).",
-        examples: [
-          { tokens: tk("我朋友是医生。", "wǒ péng you shì yī shēng _"), vi: "Bạn tôi là bác sĩ." },
-          { tokens: tk("我不是中国人。", "wǒ bú shì Zhōng guó rén _"), vi: "Tôi không phải là người Trung Quốc." },
-          { tokens: tk("打电话的那个人你认识吗？", "dǎ diàn huà de nà ge rén nǐ rèn shi ma _"), vi: "Người đang gọi điện thoại kia bạn có quen không?" }
+        keywords: [
+          { c: "是", p: "shì", m: "là" },
+          { c: "不是", p: "bú shì", m: "không phải" },
+          { c: "吗", p: "ma", m: "không?" },
+          { c: "很", p: "hěn", m: "rất" }
         ],
-        tip: "Chỉ dùng 是 khi phía sau là Danh từ / Cụm danh từ. Nếu vị ngữ là Tính từ (hǎo, rè, piàoliang...), dùng phó từ mức độ như 很, 太...了 thay cho 是.",
+        formula: "A + [[是|shì|là]] + B   |   A + [[不是|bú shì|không phải]] + B   |   A + [[是|shì|là]] + B + [[吗|ma|không?]]？",
+        explanation: "Dùng để giới thiệu, định danh A với B. Khi phủ định đặt [[不|bù|không]] trước [[是|shì|là]]. Không dùng [[是|shì|là]] để nối trực tiếp Chủ ngữ với Tính từ (đúng: [[我很好|wǒ hěn hǎo|tôi rất khỏe]]; sai: [[我是很好|wǒ shì hěn hǎo|sai ngữ pháp]]).",
+        examples: [
+          { tokens: tk("我朋友是医生。", "wǒ péng you shì yī shēng _"), hl: ["是"] },
+          { tokens: tk("我不是中国人。", "wǒ bú shì Zhōng guó rén _"), hl: ["不是"] },
+          { tokens: tk("打电话的那个人你认识吗？", "dǎ diàn huà de nà ge rén nǐ rèn shi ma _"), hl: ["吗"] }
+        ],
+        tip: "Chỉ dùng [[是|shì|là]] khi phía sau là Danh từ. Nếu vị ngữ là Tính từ, dùng phó từ mức độ như [[很|hěn|rất]] hoặc [[太…了|tài…le|…quá]] thay cho [[是|shì|là]].",
         practice: {
           promptTokens: tk("她（　）我的同学。", "tā _ _ _ wǒ de tóng xué _"),
-          promptVi: "Điền từ thích hợp để tạo câu 'Cô ấy không phải bạn học của tôi'.",
+          promptVi: "Gợi ý chỗ trống: không phải",
           answer: "不是 (bú shì)"
         }
       },
       {
         id: 2,
-        title: "2. Trợ từ kết cấu 的 (Sở hữu & Cụm định ngữ)",
+        title: "2. Trợ từ kết cấu (Sở hữu & Cụm định ngữ)",
+        navLabel: "2. Trợ từ kết cấu 的 (Sở hữu & Định ngữ)",
         lessons: "Bài 3, 4, 14",
-        formula: "Định ngữ (Người / Tính chất / Cụm miêu tả) + 的 + Danh từ trung tâm",
-        explanation: "Nối phần bổ nghĩa (định ngữ) đứng TRƯỚC với danh từ chính đứng SAU (ngược trật tự tiếng Việt). Với quan hệ thân thiết như gia đình hoặc bạn bè thân, 的 có thể lược bỏ (如: 我朋友, 他女儿).",
-        examples: [
-          { tokens: tk("你看见我的汉语书了吗？", "nǐ kàn jiàn wǒ de hàn yǔ shū le ma _"), vi: "Bạn có thấy quyển sách tiếng Trung của tôi không?" },
-          { tokens: tk("打电话的那个人", "dǎ diàn huà de nà ge rén"), vi: "Người đang gọi điện thoại kia" }
+        keywords: [
+          { c: "的", p: "de", m: "của / mà" }
         ],
-        tip: "Thành phần trung tâm luôn đứng cuối cụm danh từ: phần giải thích/miêu tả ('đang gọi điện', 'của tôi') đặt hết lên trước 的.",
+        formula: "Định ngữ (Người / Tính chất / Cụm miêu tả) + [[的|de|của]] + Danh từ trung tâm",
+        explanation: "Nối phần bổ nghĩa (định ngữ) đứng TRƯỚC với danh từ chính đứng SAU (ngược trật tự tiếng Việt). Với quan hệ gia đình hoặc bạn bè thân thiết, [[的|de|của]] có thể lược bỏ như [[我朋友|wǒ péngyou|bạn tôi]] hoặc [[他女儿|tā nǚ'ér|con gái anh ấy]].",
+        examples: [
+          { tokens: tk("你看见我的汉语书了吗？", "nǐ kàn jiàn wǒ de hàn yǔ shū le ma _"), hl: ["的"] },
+          { tokens: tk("打电话的那个人", "dǎ diàn huà de nà ge rén"), hl: ["的"] }
+        ],
+        tip: "Danh từ trung tâm luôn đứng sau [[的|de|của]]; toàn bộ phần miêu tả hoặc sở hữu đặt hết lên phía trước.",
         practice: {
           promptTokens: tk("这是（　）电脑。", "zhè shì _ _ _ diàn nǎo _"),
-          promptVi: "Điền đúng trật tự cho 'Đây là máy tính của thầy giáo' (từ gợi ý: 老师, 的):",
+          promptVi: "Gợi ý chỗ trống: của thầy giáo (老师, 的)",
           answer: "老师的 (lǎo shī de)"
         }
       },
       {
         id: 3,
         title: "3. Đại từ nghi vấn (1): Người, Vật, Cái nào & Địa điểm",
+        navLabel: "3. Đại từ nghi vấn (1): 谁 • 什么 • 哪 • 哪儿",
         lessons: "Bài 3, 4, 9",
-        formula: "谁 (ai) • 什么 (cái gì) • 哪 + Lượng từ/Danh từ (nào/cái nào) • 哪儿 / 哪里 (ở đâu)",
-        explanation: "Tiếng Trung giữ nguyên trật tự câu trần thuật khi hỏi: đặt đại từ nghi vấn vào đúng vị trí của thông tin cần hỏi, cuối câu không thêm 吗.",
-        examples: [
-          { tokens: tk("你们谁会开车？", "nǐ men shéi huì kāi chē _"), vi: "Trong các bạn ai biết lái xe?" },
-          { tokens: tk("你喜欢吃什么水果？", "nǐ xǐ huan chī shén me shuǐ guǒ _"), vi: "Bạn thích ăn loại hoa quả gì?" },
-          { tokens: tk("你去哪儿？/杯子是哪天买的？", "nǐ qù nǎ r _ _ bēi zi shì nǎ tiān mǎi de _"), vi: "Bạn đi đâu? / Cốc được mua vào ngày nào?" }
+        keywords: [
+          { c: "谁", p: "shéi", m: "ai" },
+          { c: "什么", p: "shénme", m: "cái gì" },
+          { c: "哪", p: "nǎ", m: "nào" },
+          { c: "哪儿", p: "nǎr", m: "ở đâu" },
+          { c: "哪里", p: "nǎlǐ", m: "ở đâu" }
         ],
-        tip: "Phân biệt 哪 (nǎ + lượng từ/danh từ: 哪本书 quyển nào, 哪国人 nước nào, 哪天 ngày nào) với 哪儿 / 哪里 (ở đâu, dùng hỏi vị trí).",
+        formula: "[[谁|shéi|ai]] • [[什么|shénme|cái gì]] • [[哪|nǎ|nào]] + Lượng từ/Danh từ • [[哪儿|nǎr|ở đâu]] / [[哪里|nǎlǐ|ở đâu]]",
+        explanation: "Giữ nguyên trật tự câu trần thuật khi hỏi: đặt đại từ nghi vấn vào đúng vị trí thông tin cần hỏi, cuối câu không thêm [[吗|ma|không?]].",
+        examples: [
+          { tokens: tk("你们谁会开车？", "nǐ men shéi huì kāi chē _"), hl: ["谁"] },
+          { tokens: tk("你喜欢吃什么水果？", "nǐ xǐ huan chī shén me shuǐ guǒ _"), hl: ["什么"] },
+          { tokens: tk("你去哪儿？/杯子是哪天买的？", "nǐ qù nǎ r _ _ bēi zi shì nǎ tiān mǎi de _"), hl: ["哪儿", "哪"] }
+        ],
+        tip: "Phân biệt [[哪|nǎ|nào]] (như [[哪本书|nǎ běn shū|quyển sách nào]], [[哪国人|nǎ guó rén|người nước nào]], [[哪天|nǎ tiān|ngày nào]]) với [[哪儿|nǎr|ở đâu]] / [[哪里|nǎlǐ|ở đâu]].",
         practice: {
           promptTokens: tk("你那个朋友在（　）工作？", "nǐ nà ge péng you zài _ _ _ gōng zuò _"),
-          promptVi: "Điền đại từ hỏi địa điểm cho 'Người bạn kia của bạn làm việc ở đâu?':",
+          promptVi: "Gợi ý chỗ trống: ở đâu",
           answer: "哪儿 / 哪里 (nǎr / nǎlǐ)"
         }
       },
       {
         id: 4,
         title: "4. Đại từ nghi vấn (2): Thời gian, Số lượng & Cách thức",
+        navLabel: "4. Đại từ nghi vấn (2): 几点 • 什么时候 • 几/多少 • 怎么",
         lessons: "Bài 5, 7, 11, 12",
-        formula: "几点 (mấy giờ) • 什么时候 (khi nào) • 星期几/几月几号 • 几/多少/多大 • 怎么 (cách nào) • 怎么样 (ra sao)",
-        explanation: "Hỏi thời điểm cụ thể trong ngày dùng 几点 (mấy giờ); hỏi khoảng thời gian rộng hơn (ngày/tháng/lúc nào) dùng 什么时候 (khi nào); hỏi thứ/ngày dùng 星期几 / 几月几号. Hỏi tuổi trẻ em hoặc số < 10 dùng 几 (+ lượng từ), số lớn dùng 多少, hỏi tuổi nói chung dùng 多大.",
-        examples: [
-          { tokens: tk("现在几点？/妈妈什么时候回来？", "xiàn zài jǐ diǎn _ _ mā ma shén me shí hou huí lái _"), vi: "Bây giờ mấy giờ? / Mẹ khi nào về?" },
-          { tokens: tk("他女儿今年多大了？", "tā nǚ ér jīn nián duō dà le _"), vi: "Con gái anh ấy năm nay bao nhiêu tuổi rồi?" },
-          { tokens: tk("你下午怎么去？/今天天气怎么样？", "nǐ xià wǔ zěn me qù _ _ jīn tiān tiān qì zěn me yàng _"), vi: "Chiều nay bạn đi bằng cách nào? / Thời tiết hôm nay thế nào?" }
+        keywords: [
+          { c: "几点", p: "jǐ diǎn", m: "mấy giờ" },
+          { c: "什么时候", p: "shénme shíhou", m: "khi nào" },
+          { c: "星期几", p: "xīngqī jǐ", m: "thứ mấy" },
+          { c: "几 / 多少", p: "jǐ / duōshao", m: "mấy / bao nhiêu" },
+          { c: "多大", p: "duō dà", m: "mấy tuổi" },
+          { c: "怎么", p: "zěnme", m: "cách nào" },
+          { c: "怎么样", p: "zěnmeyàng", m: "thế nào" }
         ],
-        tip: "Phân biệt 怎么 + Động từ (hỏi phương thức, cách làm: 怎么去, 怎么写) với 怎么样 đặt cuối câu (hỏi tính chất, cảm nhận: 怎么样？).",
+        formula: "[[几点|jǐ diǎn|mấy giờ]] • [[什么时候|shénme shíhou|khi nào]] • [[星期几|xīngqī jǐ|thứ mấy]] • [[几|jǐ|mấy (<10)]] / [[多少|duōshao|bao nhiêu]] / [[多大|duō dà|mấy tuổi]] • [[怎么|zěnme|cách nào]] • [[怎么样|zěnmeyàng|thế nào]]",
+        explanation: "Hỏi giờ dùng [[几点|jǐ diǎn|mấy giờ]]; hỏi lúc nào dùng [[什么时候|shénme shíhou|khi nào]]; hỏi thứ dùng [[星期几|xīngqī jǐ|thứ mấy]]. Hỏi số < 10 dùng [[几|jǐ|mấy]], số lớn dùng [[多少|duōshao|bao nhiêu]], hỏi tuổi dùng [[多大|duō dà|bao tuổi]].",
+        examples: [
+          { tokens: tk("现在几点？/妈妈什么时候回来？", "xiàn zài jǐ diǎn _ _ mā ma shén me shí hou huí lái _"), hl: ["几点", "什么时候"] },
+          { tokens: tk("他女儿今年多大了？", "tā nǚ ér jīn nián duō dà le _"), hl: ["多大"] },
+          { tokens: tk("你下午怎么去？/今天天气怎么样？", "nǐ xià wǔ zěn me qù _ _ jīn tiān tiān qì zěn me yàng _"), hl: ["怎么", "怎么样"] }
+        ],
+        tip: "Phân biệt [[怎么|zěnme|cách nào]] + Động từ (hỏi cách làm) với [[怎么样|zěnmeyàng|thế nào]] đặt cuối câu (hỏi tính chất, tình hình).",
         practice: {
           promptTokens: tk("你们学校有（　）个学生？", "nǐ men xué xiào yǒu _ _ _ ge xué sheng _"),
-          promptVi: "Hỏi số lượng học sinh toàn trường: dùng 几 hay 多少?",
+          promptVi: "Gợi ý: chọn 几 hoặc 多少",
           answer: "多少 (duōshao) — dùng cho số lượng lớn (> 10)."
         }
       },
       {
         id: 5,
-        title: "5. Phương vị từ (上 • 下 • 里 • 前面 • 后面)",
+        title: "5. Phương vị từ (Vị trí không gian)",
+        navLabel: "5. Phương vị từ (上 • 下 • 里 • 前面 • 后面)",
         lessons: "Bài 10, 14",
-        formula: "Danh từ + Phương vị từ   |   Người/Vật + 在 + Phương vị   |   Phương vị + 有/是 + Vật",
-        explanation: "Dùng để chỉ phương hướng, vị trí: 上 / 上面 (trên), 下 / 下面 (dưới), 里 / 里面 (trong), 前面 (phía trước), 后面 (phía sau). Phương vị từ đứng SAU danh từ (ngược với 'trên bàn' của tiếng Việt → 桌子上).",
-        examples: [
-          { tokens: tk("你的猫在上面。", "nǐ de māo zài shàng mian _"), vi: "Con mèo của bạn ở phía trên." },
-          { tokens: tk("桌子上有一本汉语书。", "zhuō zi shàng yǒu yì běn hàn yǔ shū _"), vi: "Trên bàn có một quyển sách tiếng Trung." },
-          { tokens: tk("医院前面是学校。", "yī yuàn qián mian shì xué xiào _"), vi: "Phía trước bệnh viện là trường học." }
+        keywords: [
+          { c: "上 / 上面", p: "shàng / shàngmian", m: "trên / phía trên" },
+          { c: "下 / 下面", p: "xià / xiàmian", m: "dưới / phía dưới" },
+          { c: "里 / 里面", p: "lǐ / lǐmian", m: "trong / bên trong" },
+          { c: "前 / 前面", p: "qián / qiánmian", m: "trước / phía trước" },
+          { c: "后 / 后面", p: "hòu / hòumian", m: "sau / phía sau" }
         ],
-        tip: "Khi dùng 在 với danh từ chỉ đồ vật hoặc người để nói vị trí, cần thêm phương vị từ đi kèm (đúng: 在桌子上, 在学校里; tránh nói 在桌子). Đứng độc lập dùng dạng hai âm tiết (上面, 下面, 前面, 后面).",
+        formula: "Danh từ + Phương vị từ   |   Người/Vật + [[在|zài|ở]] + Phương vị   |   Phương vị + [[有|yǒu|có]] / [[是|shì|là]] + Vật",
+        explanation: "Phương vị từ đứng SAU danh từ (ngược với tiếng Việt, ví dụ [[桌子上|zhuōzi shàng|trên bàn]], [[学校里|xuéxiào lǐ|trong trường]]). Dạng hai âm tiết thêm [[面|mian|phía]] có thể đứng độc lập.",
+        examples: [
+          { tokens: tk("你的猫在上面。", "nǐ de māo zài shàng mian _"), hl: ["上面"] },
+          { tokens: tk("桌子上有一本汉语书。", "zhuō zi shàng yǒu yì běn hàn yǔ shū _"), hl: ["上"] },
+          { tokens: tk("医院前面是学校。", "yī yuàn qián mian shì xué xiào _"), hl: ["前面"] }
+        ],
+        tip: "Khi dùng [[在|zài|ở]] với danh từ chỉ đồ vật hoặc người để chỉ vị trí, cần thêm phương vị từ đi kèm (đúng: [[在桌子上|zài zhuōzi shàng|ở trên bàn]]; tránh nói [[在桌子|zài zhuōzi|thiếu phương vị]]).",
         practice: {
           promptTokens: tk("椅子（　）有一只小狗。", "yǐ zi _ _ _ yǒu yì zhī xiǎo gǒu _"),
-          promptVi: "Điền phương vị từ cho câu 'Dưới ghế có một chú chó nhỏ':",
+          promptVi: "Gợi ý chỗ trống: phía dưới",
           answer: "下面 / 下 (xiàmian / xià)"
         }
       },
       {
         id: 6,
-        title: "6. Vị trí & Tồn tại: Phân biệt 在 và 有",
+        title: "6. Vị trí & Tồn tại (Phân biệt hai động từ)",
+        navLabel: "6. Vị trí & Tồn tại: Phân biệt 在 và 有",
         lessons: "Bài 9, 10",
-        formula: "Người/Vật + 在 + Địa điểm   |   Địa điểm + 有 + Người/Vật",
-        explanation: "在 dùng khi biết rõ người/vật và hỏi/nói xem đối tượng đó ở đâu (chủ ngữ là người/vật). 有 dùng khi giới thiệu sự tồn tại tại một nơi chốn (chủ ngữ là địa điểm). Với hành động diễn ra ở đâu: Chủ ngữ + 在 + Địa điểm + Động từ.",
-        examples: [
-          { tokens: tk("我在饭馆儿吃饭。", "wǒ zài fàn guǎn r chī fàn _"), vi: "Tôi ăn cơm ở quán ăn." },
-          { tokens: tk("学校里有很多学生。", "xué xiào lǐ yǒu hěn duō xué sheng _"), vi: "Trong trường học có rất nhiều học sinh." }
+        keywords: [
+          { c: "在", p: "zài", m: "ở / tại" },
+          { c: "有", p: "yǒu", m: "có" }
         ],
-        tip: "Cụm chỉ nơi chốn '在 + Địa điểm' luôn đặt TRƯỚC động từ thực hiện hành động (đúng: 在医院工作; sai: 工作在医院).",
+        formula: "Người/Vật + [[在|zài|ở]] + Địa điểm   |   Địa điểm + [[有|yǒu|có]] + Người/Vật",
+        explanation: "[[在|zài|ở]] dùng khi biết rõ người/vật và nói đối tượng đó ở đâu. [[有|yǒu|có]] dùng để giới thiệu sự tồn tại tại một nơi chốn. Khi nói hành động diễn ra ở đâu: Chủ ngữ + [[在|zài|ở]] + Địa điểm + Động từ.",
+        examples: [
+          { tokens: tk("我在饭馆儿吃饭。", "wǒ zài fàn guǎn r chī fàn _"), hl: ["在"] },
+          { tokens: tk("学校里有很多学生。", "xué xiào lǐ yǒu hěn duō xué sheng _"), hl: ["有"] }
+        ],
+        tip: "Cụm nơi chốn với [[在|zài|ở]] luôn đặt TRƯỚC động từ chính (đúng: [[在医院工作|zài yīyuàn gōngzuò|làm việc ở bệnh viện]]).",
         practice: {
           promptTokens: tk("他（　）北京学习汉语。", "tā _ _ _ Běi jīng xué xí hàn yǔ _"),
-          promptVi: "Điền giới từ chỉ nơi xảy ra hành động 'Anh ấy học tiếng Trung ở Bắc Kinh':",
+          promptVi: "Gợi ý chỗ trống: ở",
           answer: "在 (zài)"
         }
       },
       {
         id: 7,
-        title: "7. Động từ năng nguyện: 会 • 能 • 想",
+        title: "7. Động từ năng nguyện (Khả năng & Ý muốn)",
+        navLabel: "7. Động từ năng nguyện: 会 • 能 • 想",
         lessons: "Bài 6, 8, 10",
-        formula: "Chủ ngữ + 会 / 能 / 想 + Động từ (+ Tân ngữ)",
-        explanation: "Đặt trước động từ chính. 会: biết làm nhờ học tập/rèn luyện (会开车); 能: có thể do điều kiện hoặc cho phép (能听见吗); 想: muốn, dự định làm gì (我想买水果).",
-        examples: [
-          { tokens: tk("我想买一些水果。", "wǒ xiǎng mǎi yì xiē shuǐ guǒ _"), vi: "Tôi muốn mua một ít hoa quả." },
-          { tokens: tk("我今天不能和你看电影了。", "wǒ jīn tiān bù néng hé nǐ kàn diàn yǐng le _"), vi: "Hôm nay tôi không thể đi xem phim với bạn được rồi." }
+        keywords: [
+          { c: "会", p: "huì", m: "biết (học)" },
+          { c: "能", p: "néng", m: "có thể" },
+          { c: "想", p: "xiǎng", m: "muốn" },
+          { c: "不会", p: "bú huì", m: "không biết" },
+          { c: "不能", p: "bù néng", m: "không thể" }
         ],
-        tip: "Phủ định của 会 và 能 dùng 不 (不会, 不能). Với kỹ năng có được qua học tập (nói ngoại ngữ, nấu ăn, lái xe), dùng 会.",
+        formula: "Chủ ngữ + [[会|huì|biết]] / [[能|néng|có thể]] / [[想|xiǎng|muốn]] + Động từ (+ Tân ngữ)",
+        explanation: "Đặt trước động từ chính: [[会|huì|biết]] chỉ kỹ năng do học tập mà có; [[能|néng|có thể]] chỉ khả năng hoặc điều kiện cho phép; [[想|xiǎng|muốn]] chỉ mong muốn, dự định.",
+        examples: [
+          { tokens: tk("我想买一些水果。", "wǒ xiǎng mǎi yì xiē shuǐ guǒ _"), hl: ["想"] },
+          { tokens: tk("我今天不能和你看电影了。", "wǒ jīn tiān bù néng hé nǐ kàn diàn yǐng le _"), hl: ["不能"] }
+        ],
+        tip: "Phủ định dùng [[不|bù|không]] đặt trước động từ năng nguyện: [[不会|bú huì|không biết]], [[不能|bù néng|không thể]], [[不想|bù xiǎng|không muốn]].",
         practice: {
           promptTokens: tk("他（　）说一点儿汉语。", "tā _ _ _ shuō yì diǎn r hàn yǔ _"),
-          promptVi: "Chọn từ đúng cho 'Anh ấy biết nói một chút tiếng Trung' (会 hay 想):",
+          promptVi: "Gợi ý: chọn 会 hoặc 想",
           answer: "会 (huì) — kỹ năng có được qua học tập."
         }
       },
       {
         id: 8,
-        title: "8. Mức độ 很 / 太…了 & Tiếp diễn (正)在…呢",
+        title: "8. Mức độ & Hành động đang tiếp diễn",
+        navLabel: "8. Mức độ 很 / 太…了 & Tiếp diễn 在…呢",
         lessons: "Bài 12, 13",
-        formula: "太 + Tính từ + 了 (…quá!)   |   Chủ ngữ + (正)在 + Động từ + 呢 (đang…)",
-        explanation: "太 + Tính từ + 了 dùng để cảm thán mức độ cao (câu phủ định 不太 + Tính từ không đi kèm 了). (正)在 + Động từ + 呢 diễn tả hành động đang diễn ra tại thời điểm nói.",
-        examples: [
-          { tokens: tk("太漂亮了，谢谢你。", "tài piào liang le _ xiè xie nǐ _"), vi: "Đẹp quá đi, cảm ơn bạn." },
-          { tokens: tk("爸爸没睡觉，看电视呢。", "bà ba méi shuì jiào _ kàn diàn shì ne _"), vi: "Bố không ngủ, đang xem ti vi đấy." }
+        keywords: [
+          { c: "很", p: "hěn", m: "rất" },
+          { c: "太", p: "tài", m: "quá" },
+          { c: "了", p: "le", m: "rồi / quá" },
+          { c: "正在", p: "zhèngzài", m: "đang" },
+          { c: "在", p: "zài", m: "đang" },
+          { c: "呢", p: "ne", m: "đấy (tiếp diễn)" }
         ],
-        tip: "Có thể lược 在 và chỉ giữ trợ từ ngữ khí 呢 ở cuối câu (như 看电视呢) vẫn biểu thị hành động đang tiếp diễn.",
+        formula: "[[太|tài|quá]] + Tính từ + [[了|le|quá!]]   |   Chủ ngữ + [[正在|zhèngzài|đang]] / [[在|zài|đang]] + Động từ + [[呢|ne|đấy]]",
+        explanation: "[[太|tài|quá]] + Tính từ + [[了|le|quá!]] diễn tả cảm thán mức độ cao (phủ định [[不太|bú tài|không quá]] không dùng [[了|le|rồi]]). [[正在|zhèngzài|đang]] / [[在|zài|đang]] + Động từ + [[呢|ne|đấy]] nhấn mạnh hành động đang diễn ra.",
+        examples: [
+          { tokens: tk("太漂亮了，谢谢你。", "tài piào liang le _ xiè xie nǐ _"), hl: ["太", "了"] },
+          { tokens: tk("爸爸没睡觉，看电视呢。", "bà ba méi shuì jiào _ kàn diàn shì ne _"), hl: ["呢"] }
+        ],
+        tip: "Có thể lược [[在|zài|đang]] và giữ [[呢|ne|đấy]] ở cuối câu vẫn mang nghĩa đang tiếp diễn.",
         practice: {
           promptTokens: tk("今天（　）热（　），你多喝点儿水。", "jīn tiān _ _ _ rè _ _ _ _ nǐ duō hē diǎn r shuǐ _"),
-          promptVi: "Điền khung cảm thán 'Hôm nay nóng quá':",
+          promptVi: "Gợi ý: khung cảm thán '...quá'",
           answer: "太 … 了 (tài rè le)"
         }
       },
       {
         id: 9,
-        title: "9. Trợ từ 了 & Phủ định quá khứ 没(有)",
+        title: "9. Trợ từ hoàn thành & Phủ định quá khứ",
+        navLabel: "9. Trợ từ 了 & Phủ định quá khứ 没(有)",
         lessons: "Bài 11, 14",
-        formula: "Động từ + 了 + Tân ngữ (đã làm)   |   Câu + 了 (thay đổi trạng thái)   |   没(有) + Động từ",
-        explanation: "了 đứng sau động từ báo hiệu hành động đã hoàn thành (买了很多东西). 了 đứng cuối câu báo hiệu tình huống mới hoặc sự thay đổi (下雨了 / 不吃饭了). Phủ định hành động đã qua dùng 没(有) và không giữ 了.",
-        examples: [
-          { tokens: tk("她们买了很多东西。", "tā men mǎi le hěn duō dōng xi _"), vi: "Họ đã mua rất nhiều đồ." },
-          { tokens: tk("儿子说中午不在家吃饭了。", "ér zi shuō zhōng wǔ bú zài jiā chī fàn le _"), vi: "Con trai nói trưa nay không ăn cơm ở nhà nữa rồi." }
+        keywords: [
+          { c: "了", p: "le", m: "rồi / đã" },
+          { c: "没", p: "méi", m: "chưa / không" },
+          { c: "没有", p: "méiyǒu", m: "chưa / không" }
         ],
-        tip: "Khi câu đã có 没 hoặc 没有 để phủ định quá khứ thì bỏ 了 ở sau động từ (đúng: 我没买; sai: 我没买了).",
+        formula: "Động từ + [[了|le|đã]] + Tân ngữ   |   Câu + [[了|le|rồi]] (đổi trạng thái)   |   [[没|méi|không]] / [[没有|méiyǒu|không]] + Động từ",
+        explanation: "[[了|le|đã]] sau động từ báo hiệu hành động đã hoàn thành; [[了|le|rồi]] cuối câu báo hiệu trạng thái mới hoặc thay đổi tình huống. Phủ định quá khứ dùng [[没|méi|không]] hoặc [[没有|méiyǒu|không]].",
+        examples: [
+          { tokens: tk("她们买了很多东西。", "tā men mǎi le hěn duō dōng xi _"), hl: ["了"] },
+          { tokens: tk("儿子说中午不在家吃饭了。", "ér zi shuō zhōng wǔ bú zài jiā chī fàn le _"), hl: ["了"] }
+        ],
+        tip: "Khi câu đã có [[没|méi|không]] hoặc [[没有|méiyǒu|không]] để phủ định quá khứ thì bỏ [[了|le|đã]] sau động từ (đúng: [[我没买|wǒ méi mǎi|tôi chưa mua]]; sai: [[我没买了|wǒ méi mǎi le|sai ngữ pháp]]).",
         practice: {
           promptTokens: tk("昨天我（　）去商店。", "zuó tiān wǒ _ _ _ qù shāng diàn _"),
-          promptVi: "Chuyển sang phủ định 'Hôm qua tôi không đi cửa hàng':",
+          promptVi: "Gợi ý chỗ trống: phủ định quá khứ",
           answer: "没 / 没有 (méi / méiyǒu)"
         }
       },
       {
         id: 10,
-        title: "10. Cấu trúc nhấn mạnh 是…的",
+        title: "10. Cấu trúc nhấn mạnh quá khứ",
+        navLabel: "10. Cấu trúc nhấn mạnh 是…的",
         lessons: "Bài 15",
-        formula: "Chủ ngữ + 是 + [Thời gian / Địa điểm / Cách thức / Đối tượng] + Động từ + 的",
-        explanation: "Dùng khi hành động ĐÃ xảy ra trong quá khứ, người nói muốn nhấn mạnh yếu tố KHI NÀO, Ở ĐÂU, BẰNG CÁCH NÀO hoặc AI thực hiện hành động đó.",
-        examples: [
-          { tokens: tk("这些杯子都是我昨天买的。", "zhè xiē bēi zi dōu shì wǒ zuó tiān mǎi de _"), vi: "Những cái cốc này đều là tôi mua hôm qua đấy." },
-          { tokens: tk("我是坐飞机来北京的。", "wǒ shì zuò fēi jī lái Běi jīng de _"), vi: "Tôi đi máy bay đến Bắc Kinh đấy." }
+        keywords: [
+          { c: "是…的", p: "shì…de", m: "nhấn mạnh" },
+          { c: "不是", p: "bú shì", m: "không phải" }
         ],
-        tip: "Khi phủ định cấu trúc 是…的, thêm 不 trước 是 (不是昨天买的). Có thể lược bỏ 是 trong câu khẳng định nhưng giữ nguyên 的 ở cuối.",
+        formula: "Chủ ngữ + [[是|shì|là]] + [Thời gian / Địa điểm / Cách thức] + Động từ + [[的|de|đấy]]",
+        explanation: "Dùng khi hành động ĐÃ xảy ra trong quá khứ, nhằm nhấn mạnh KHI NÀO, Ở ĐÂU, BẰNG CÁCH NÀO hoặc AI đã thực hiện hành động đó.",
+        examples: [
+          { tokens: tk("这些杯子都是我昨天买的。", "zhè xiē bēi zi dōu shì wǒ zuó tiān mǎi de _"), hl: ["是", "的"] },
+          { tokens: tk("我是坐飞机来北京的。", "wǒ shì zuò fēi jī lái Běi jīng de _"), hl: ["是", "的"] }
+        ],
+        tip: "Khi phủ định cấu trúc [[是…的|shì…de|nhấn mạnh]], đặt [[不是|bú shì|không phải]] trước phần cần nhấn mạnh; trong câu khẳng định có thể lược [[是|shì|là]] nhưng giữ [[的|de|đấy]] ở cuối.",
         practice: {
           promptTokens: tk("我是去年（　）汉语（　）。", "wǒ shì qù nián _ _ _ hàn yǔ _ _ _ _"),
-          promptVi: "Hoàn thành câu nhấn mạnh 'Tôi đã học tiếng Trung từ năm ngoái' (dùng 学):",
+          promptVi: "Gợi ý: kết hợp động từ 学",
           answer: "学 … 的 (wǒ shì qù nián xué Hànyǔ de)"
         }
       }
