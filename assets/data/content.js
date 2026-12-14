@@ -48,7 +48,7 @@
           { char: "起", radical: "走 (Tẩu — đi, chạy)", structure: "Bán bao vây", detail: "走 (đi/bước) + 己 (bản thân)." }
         ],
         etymology: "Nghĩa gốc là 'không (不) thể đối (对) mặt ngẩng lên (起) với người khác' vì thấy áy náy → dùng để nói 'Xin lỗi'.",
-        example: { tokens: tk("对不起，我来晚了。", "duì bu qǐ _ wǒ lái wǎn le _"), vi: "Xin lỗi, tôi đến muộn rồi." }
+        example: { tokens: tk("对不起，我迟到了。", "duì bu qǐ _ wǒ chí dào le _"), vi: "Xin lỗi, tôi đến muộn rồi." }
       },
 
       // ===== BÀI 2 =====
